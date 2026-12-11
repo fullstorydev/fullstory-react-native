@@ -37,7 +37,6 @@ let package = Package(
             cxxSettings: [
                 .headerSearchPath("ios"),
                 .headerSearchPath("."),
-                .define("FOLLY_NO_CONFIG"),
                 .define("FOLLY_MOBILE", to: "1"),
                 .define("FOLLY_USE_LIBCPP", to: "1"),
                 .define("RCT_NEW_ARCH_ENABLED", to: "1"),
