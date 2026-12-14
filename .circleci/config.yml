@@ -98,7 +98,7 @@ jobs:
           command: |
             NPM_ID_TOKEN=$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')
             export NPM_ID_TOKEN
-            npm publish --access public
+            npm stage publish --access public
 workflows:
   version: 2
   test-deploy:
