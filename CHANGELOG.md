@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.1
+
+iOS New Architecture: Fixed Fullstory property updates not being applied to views that inherit `handleCommand:args:` from `RCTViewComponentView`.
+
+Fixed a Swift Package Manager build issue by dropping the `FOLLY_NO_CONFIG` define from the SPM target.
+
 ## 1.11.0
 
 Added Swift Package Manager Support

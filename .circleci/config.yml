@@ -2,7 +2,7 @@ version: 2.1
 executors:
   browser-executor:
     docker:
-      - image: cimg/node:22.23-browsers
+      - image: cimg/node:26.15-browsers
     working_directory: ~/repo
 jobs:
   build-react-native:
@@ -94,11 +94,11 @@ jobs:
       - attach_workspace:
           at: ~/repo
       - run:
-          name: Authenticate with registry
-          command: echo "//registry.npmjs.org/:_authToken=$npm_TOKEN" > .npmrc
-      - run:
-          name: Publish package
-          command: npm publish --access public
+          name: Publish package via OIDC
+          command: |
+            NPM_ID_TOKEN=$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')
+            export NPM_ID_TOKEN
+            npm stage publish --access public
 workflows:
   version: 2
   test-deploy:
